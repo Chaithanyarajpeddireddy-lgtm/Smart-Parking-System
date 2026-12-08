@@ -1,7 +1,7 @@
 # Vehicle Parking Allocation System
 **KL University — Advanced Object Oriented Programming (AOOP)**  
 **Module 1 (M1): Objects that hold their shape, and types that carry the design (CO1)**  
-**Module 2 (M2): Contracts before code, Liskov Substitution Principle & Abstraction (CO2)**
+**Module 2 (M2): Contracts before code, Liskov Substitution Principle & Abstract (CO2)**
 
 ---
 
