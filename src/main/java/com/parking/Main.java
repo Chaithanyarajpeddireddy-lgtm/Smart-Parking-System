@@ -17,6 +17,7 @@ import com.parking.model.Vehicle.TwoWheeler;
 import com.parking.service.ParkingLot;
 import com.parking.service.ParkingLot.AllocationResult;
 import com.parking.service.SpotAllocator;
+import com.parking.ui.ParkingGui;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -32,6 +33,11 @@ import java.util.List;
 public final class Main {
 
     public static void main(String[] args) {
+        if (args.length > 0 && "--gui".equalsIgnoreCase(args[0])) {
+            ParkingGui.launch();
+            return;
+        }
+
         System.out.println("======================================================================");
         System.out.println("   VEHICLE PARKING ALLOCATION SYSTEM - M1 & M2 CORE RUNTIME DEMO      ");
         System.out.println("   Course: Advanced Object Oriented Programming (AOOP)                ");

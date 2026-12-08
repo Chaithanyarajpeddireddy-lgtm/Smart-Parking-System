@@ -71,13 +71,13 @@ flowchart TD
 
 ---
 
-## 📂 Project Structure (9 Java Files)
+## 📂 Project Structure (10 Java Files)
 
 ```
 ├── pom.xml
 ├── README.md
 └── src/main/java/com/parking/
-    ├── Main.java                            # End-to-end M1 & M2 runtime demo
+    ├── Main.java                            # Entry point (CLI diagnostics or --gui)
     ├── lab/
     │   └── InvariantBreakerLab.java         # M1 doorway checks + M2 shared LSP contract suite & saboteurs
     ├── model/
@@ -86,9 +86,11 @@ flowchart TD
     │   ├── ParkingSpot.java                 # Abstract sealed Entity + effectiveHourlyRate() abstraction
     │   ├── ParkingTicket.java               # Entity with DbC lifecycle & temporal invariants
     │   └── Vehicle.java                     # Sealed ADT + TwoWheeler, FourWheeler, HeavyVehicle, ElectricVehicle
-    └── service/
-        ├── SpotAllocator.java               # Role interface + 6 contract clauses + 3 LSP implementations
-        └── ParkingLot.java                  # Aggregate Root injected with SpotAllocator
+    ├── service/
+    │   ├── SpotAllocator.java               # Role interface + 6 contract clauses + 3 LSP implementations
+    │   └── ParkingLot.java                  # Aggregate Root injected with SpotAllocator
+    └── ui/
+        └── ParkingGui.java                  # Basic Swing GUI adapter (entry, spot grid, checkout, LSP switcher)
 ```
 
 ---
@@ -96,6 +98,12 @@ flowchart TD
 ## 🚀 Running the Project
 
 ```powershell
+# Compile all sources into target/classes
 javac -d target/classes (Get-ChildItem -Recurse -Filter *.java src | ForEach-Object { $_.FullName })
+
+# Run CLI demo + M1/M2 diagnostic suite
 java -cp target/classes com.parking.Main
+
+# Launch the basic Swing GUI
+java -cp target/classes com.parking.Main --gui
 ```
